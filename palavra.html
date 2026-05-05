@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Descubra a Palavra</title>
+
+  <style>
+   body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa, #e4ecf3);
+  color: #333;
+  text-align: center;
+  padding: 30px;
+}
+
+.container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  width: 350px;
+  margin: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+h1 {
+  margin-bottom: 20px;
+  color: #444;
+}
+
+input {
+  padding: 10px;
+  margin: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  width: 80%;
+  background: #fafafa;
+}
+
+input:focus {
+  outline: none;
+  border-color: #6aa9ff;
+  background: #fff;
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #6aa9ff;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #5a95e6;
+}
+
+#mostrarPalavra {
+  font-size: 28px;
+  letter-spacing: 6px;
+  color: #222;
+}
+
+hr {
+  margin: 20px 0;
+  border: 1px solid #eee;
+}
+
+/* BOTÃO DE VOLTAR */
+.voltar-container {
+  margin-top: 40px;
+}
+
+.link-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  text-decoration: none;
+  color: white;
+  background: #8aaefc;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.link-btn:hover {
+  background: #6f98f0;
+}
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🕵️ Descubra a Palavra</h1>
+
+  <!-- Jogador 1 -->
+  <input type="password" id="palavra" placeholder="Digite a palavra">
+  <br>
+  <input type="text" id="dica" placeholder="Digite a dica">
+  <br>
+  <button onclick="iniciarJogo()">Enviar</button>
+
+  <hr>
+
+  <p><strong>Dica:</strong> <span id="mostrarDica"></span></p>
+  <p id="mostrarPalavra"></p>
+
+  <!-- Jogador 2 -->
+  <button onclick="chutarLetra()">Chutar letra</button>
+
+  <!-- BOTÃO BONITO -->
+  <div class="voltar-container">
+    <a href="index.html" class="link-btn">🎲 Ir para o dado</a>
+  </div>
+</div>
+
+<script>
+  let palavraSecreta = "";
+  let palavraOculta = [];
+
+  function iniciarJogo() {
+    palavraSecreta = document.getElementById("palavra").value;
+    let dica = document.getElementById("dica").value;
+
+    palavraSecreta = palavraSecreta.toLowerCase();
+
+    palavraOculta = [];
+    for (let i = 0; i < palavraSecreta.length; i++) {
+      palavraOculta.push("_");
+    }
+
+    document.getElementById("mostrarDica").textContent = dica;
+    document.getElementById("mostrarPalavra").textContent = palavraOculta.join(" ");
+  }
+
+  function chutarLetra() {
+    let letra = prompt("Digite uma letra:");
+    letra = letra.toLowerCase();
+
+    if (palavraSecreta.includes(letra)) {
+      for (let i = 0; i < palavraSecreta.length; i++) {
+        if (palavraSecreta[i] === letra) {
+          palavraOculta[i] = letra;
+        }
+      }
+    } else {
+      alert("Letra não encontrada!");
+    }
+
+    document.getElementById("mostrarPalavra").textContent = palavraOculta.join(" ");
+  }
+</script>
+
+</body>
+</html>
